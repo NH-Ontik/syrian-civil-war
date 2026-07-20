@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syrian Civil War — Visual Investigation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230a0a0a'/><polygon points='50,15 85,50 50,85 15,50' fill='%23c41e3a'/></svg>" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader__inner">
+      <div class="loader__bar"></div>
+      <div class="loader__bar"></div>
+      <div class="loader__bar"></div>
+      <div class="loader__bar"></div>
+      <div class="loader__bar"></div>
+      <div class="loader__ball"></div>
+    </div>
+  </div>
+
+  <!-- Fixed Nav -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__brand">SYRIAN CIVIL WAR</div>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+    </button>
+    <div class="nav__links" id="navLinks" role="list"></div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <img src="images/montage-syrian-war.jpg" alt="Destruction in Syria — rubble and damaged buildings in a conflict zone" class="hero__img">
+      <div class="hero__overlay"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__eyebrow">A VISUAL INVESTIGATION</div>
+      <h1 class="hero__title">SYRIAN<br>CIVIL<br>WAR</h1>
+      <div class="hero__line"></div>
+      <p class="hero__tagline" id="heroTagline"></p>
+      <div class="hero__year">2011 — PRESENT</div>
+      <div class="countdown" id="countdown" role="timer" aria-live="polite" aria-atomic="true" aria-label="Time elapsed since conflict start">
+        <div class="countdown__unit">
+          <span class="countdown__number" id="cdYears">00</span>
+          <span class="countdown__label">YEARS</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="cdMonths">00</span>
+          <span class="countdown__label">MONTHS</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="cdDays">00</span>
+          <span class="countdown__label">DAYS</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="cdHours">00</span>
+          <span class="countdown__label">HOURS</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="cdMins">00</span>
+          <span class="countdown__label">MINS</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="cdSecs">00</span>
+          <span class="countdown__label">SECS</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">
+      <span>SCROLL</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TIMELINE ==================== -->
+  <section class="section" id="timeline">
+    <div class="section__header">
+      <div class="section__label">01</div>
+      <h2 class="section__title">TIMELINE</h2>
+      <p class="section__subtitle">Key moments that shaped the conflict</p>
+    </div>
+    <div class="timeline" id="timelineContainer"></div>
+  </section>
+
+  <!-- ==================== ACTORS ==================== -->
+  <section class="section section--alt" id="actors">
+    <div class="section__header">
+      <div class="section__label">02</div>
+      <h2 class="section__title">KEY ACTORS</h2>
+      <p class="section__subtitle">The individuals and groups that shaped Syria's fate</p>
+    </div>
+    <div class="actors" id="actorsContainer"></div>
+  </section>
+
+  <!-- ==================== THEORY ==================== -->
+  <section class="section" id="theory">
+    <div class="section__header">
+      <div class="section__label">03</div>
+      <h2 class="section__title">THEORETICAL LENS</h2>
+      <p class="section__subtitle">How IR theory explains the Syrian conflict</p>
+    </div>
+    <div class="theory" id="theoryContainer"></div>
+  </section>
+
+  <!-- ==================== DATA ==================== -->
+  <section class="section section--alt" id="data">
+    <div class="section__header">
+      <div class="section__label">04</div>
+      <h2 class="section__title">BY THE NUMBERS</h2>
+      <p class="section__subtitle">The human cost of a decade of war</p>
+    </div>
+    <div class="data" id="dataContainer"></div>
+  </section>
+
+  <!-- ==================== GALLERY ==================== -->
+  <section class="section" id="gallery">
+    <div class="section__header">
+      <div class="section__label">05</div>
+      <h2 class="section__title">GALLERY</h2>
+      <p class="section__subtitle">Images that defined the conflict</p>
+    </div>
+    <div class="gallery" id="galleryContainer"></div>
+  </section>
+
+  <!-- ==================== CONNECTIONS ==================== -->
+  <section class="section section--alt" id="connections">
+    <div class="section__header">
+      <div class="section__label">06</div>
+      <h2 class="section__title">CONNECTIONS</h2>
+      <p class="section__subtitle">How Syria connects to the wider study of international relations</p>
+    </div>
+    <div class="connections" id="connectionsContainer"></div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer__content">
+      <div class="footer__brand">SYRIAN CIVIL WAR</div>
+      <p class="footer__text">A visual investigation into the conflict that redrew the Middle East. Content sourced from the International Relations Knowledge Base.</p>
+      <div class="footer__line"></div>
+      <p class="footer__copy">Images used under Creative Commons licences. See SOURCES.md for full attribution.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <div class="lightbox__caption" id="lightboxCaption"></div>
+    <div class="lightbox__credit" id="lightboxCredit"></div>
+  </div>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1fa08667fb394a6e8e4421a7f947dfe7"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
